@@ -1,0 +1,44 @@
+{
+  "app": {
+    "name": "Support Classifier",
+    "version": "1.0.0",
+    "description": "Класифікатор звернень служби підтримки (TF-IDF + Naive Bayes)"
+  },
+  "server": {
+    "port": 3001,
+    "host": "localhost"
+  },
+  "paths": {
+    "logs": "./logs",
+    "models": "./models",
+    "data": "./data",
+    "trainingData": "./data/trainingData.json",
+    "modelFile": "./models/classifier_model.json",
+    "historyFile": "./models/history.json"
+  },
+  "ui": {
+    "language": "uk",
+    "theme": "light",
+    "accentColor": "#2563EB"
+  },
+  "classifier": {
+    "categories": ["technical", "financial", "informational"],
+    "categoryLabels": {
+      "technical": "Технічне",
+      "financial": "Фінансове",
+      "informational": "Інформаційне"
+    },
+    "categoryColors": {
+      "technical": "#3B82F6",
+      "financial": "#10B981",
+      "informational": "#F59E0B"
+    },
+    "minConfidence": 0.25,
+    "testSplitRatio": 0.2
+  },
+  "logging": {
+    "level": "info",
+    "maxFileSize": "5mb",
+    "maxFiles": 3
+  }
+}
