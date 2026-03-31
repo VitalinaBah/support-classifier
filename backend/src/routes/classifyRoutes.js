@@ -87,6 +87,9 @@ router.post('/batch', (req, res) => {
         if (!text || text.trim().length < 5) {
           return { index: idx, error: 'Текст занадто короткий', text };
         }
+        if (text.trim().length > 2000) {
+          return { index: idx, error: 'Текст занадто довгий (максимум 2000 символів)', text };
+        }
         const result = classify(text.trim());
         return { index: idx, text, ...result, success: true };
       } catch (e) {
@@ -118,7 +121,8 @@ router.post('/batch', (req, res) => {
 // GET /api/classify/history — історія класифікацій
 router.get('/history', (req, res) => {
   try {
-    const limit = parseInt(req.query.limit) || 100;
+    const rawLimit = parseInt(req.query.limit);
+    const limit = (!isNaN(rawLimit) && rawLimit > 0) ? Math.min(rawLimit, 500) : 100;
     const history = loadHistory();
     res.json({
       success: true,

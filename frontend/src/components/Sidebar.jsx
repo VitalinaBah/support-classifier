@@ -82,7 +82,7 @@ export default function Sidebar({ activePage, onNavigate }) {
 
       <div className="sidebar-footer">
         <div>Бахтин Віталіна</div>
-        <div style={{ marginTop: 4, fontSize: 11 }}>Лабораторна робота №1</div>
+        <div style={{ marginTop: 4, fontSize: 11 }}>Лабораторна робота №2</div>
       </div>
     </aside>
   );

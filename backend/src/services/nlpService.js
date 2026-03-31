@@ -32,7 +32,7 @@ function preprocess(text) {
   if (!text || typeof text !== 'string') return [];
   return text
     .toLowerCase()
-    .replace(/[^a-zA-Zа-яА-ЯіІїЇєЄ\s]/g, ' ')
+    .replace(/[^a-zA-Zа-яА-ЯіІїЇєЄґҐ\s]/g, ' ')
     .split(/\s+/)
     .filter(token => token.length > 2 && !STOP_WORDS.has(token));
 }

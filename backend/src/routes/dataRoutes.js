@@ -57,7 +57,7 @@ router.post('/add', (req, res) => {
       ? JSON.parse(fs.readFileSync(DATA_PATH, 'utf8'))
       : { samples: [] };
 
-    if (!Array.isArray(raw.samples)) raw.samples = raw;
+    if (!Array.isArray(raw.samples)) raw.samples = [];
 
     raw.samples.push({ text: text.trim(), category });
     fs.writeFileSync(DATA_PATH, JSON.stringify(raw, null, 2), 'utf8');
