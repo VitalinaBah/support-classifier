@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="900" height="680" viewBox="0 0 900 680" xmlns="http://www.w3.org/2000/svg" font-family="Consolas, 'Courier New', monospace">
+  <defs>
+    <style>
+      .title { font-size: 18px; font-weight: bold; fill: #e2e8f0; font-family: Arial, sans-serif; }
+      .subtitle { font-size: 12px; fill: #94a3b8; font-family: Arial, sans-serif; }
+      .file { font-size: 12px; fill: #e2e8f0; }
+      .dir  { font-size: 13px; font-weight: bold; fill: #60a5fa; }
+      .root { font-size: 14px; font-weight: bold; fill: #f8fafc; }
+      .desc { font-size: 11px; fill: #94a3b8; font-style: italic; font-family: Arial, sans-serif; }
+      .box  { fill: #1e293b; stroke: #334155; stroke-width: 1.5; rx: 8; }
+      .hdr  { fill: #0f172a; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="680" fill="#0f172a" rx="12"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="860" height="52" fill="#1e293b" rx="8"/>
+  <text x="450" y="38" text-anchor="middle" class="title">Схема структури файлів проекту</text>
+  <text x="450" y="58" text-anchor="middle" class="subtitle">Support Request Classifier · Node.js + React · v1.0.0</text>
+
+  <!-- Root box -->
+  <rect x="20" y="84" width="860" height="574" fill="#0d1a2d" rx="8" stroke="#1e3a5f" stroke-width="1"/>
+
+  <!-- Root dir label -->
+  <text x="40" y="112" class="root">📁 support-classifier/</text>
+  <text x="580" y="112" class="desc">— кореневий каталог проекту</text>
+
+  <!-- Root files -->
+  <text x="72" y="138" class="file">📄 package.json</text>
+  <text x="260" y="138" class="desc">— запуск frontend+backend через concurrently</text>
+  <text x="72" y="158" class="file">📄 README.md</text>
+  <text x="260" y="158" class="desc">— документація проекту українською мовою</text>
+  <text x="72" y="178" class="file">📄 .gitignore</text>
+  <text x="260" y="178" class="desc">— виключення node_modules, .env, model_data.json</text>
+
+  <!-- Divider -->
+  <line x1="40" y1="192" x2="860" y2="192" stroke="#1e3a5f" stroke-width="1"/>
+
+  <!-- BACKEND section -->
+  <rect x="40" y="200" width="390" height="430" fill="#111827" rx="6" stroke="#1d4ed8" stroke-width="1.5"/>
+  <rect x="40" y="200" width="390" height="28" fill="#1d4ed8" rx="6"/>
+  <rect x="40" y="214" width="390" height="14" fill="#1d4ed8"/>
+  <text x="235" y="220" text-anchor="middle" class="dir" style="fill:#ffffff;">📁 backend/</text>
+
+  <text x="58" y="248" class="file">📄 package.json</text>
+  <text x="58" y="268" class="file">📄 .env</text>
+  <text x="180" y="268" class="desc">PORT=5000, NODE_ENV</text>
+  <text x="58" y="288" class="file">📄 config.json</text>
+  <text x="180" y="288" class="desc">app / paths / classifier / ui</text>
+
+  <!-- src/ -->
+  <text x="68" y="314" class="dir">📁 src/</text>
+  <text x="88" y="338" class="file">📄 index.js</text>
+  <text x="200" y="338" class="desc">— Express app entry</text>
+
+  <!-- routes/ -->
+  <text x="98" y="362" class="dir">📁 routes/</text>
+  <text x="118" y="384" class="file">📄 api.js</text>
+  <text x="220" y="384" class="desc">— 7 REST endpoints</text>
+
+  <!-- classifier/ -->
+  <text x="98" y="410" class="dir">📁 classifier/</text>
+  <rect x="108" y="418" width="300" height="80" fill="#0f172a" rx="4" stroke="#3b82f6" stroke-width="1"/>
+  <text x="118" y="436" class="file">📄 classifier.js</text>
+  <text x="240" y="436" class="desc">— клас SupportClassifier</text>
+  <text x="118" y="456" class="file">📄 model_data.json</text>
+  <text x="240" y="456" class="desc">— персистентні дані</text>
+  <text x="118" y="476" class="desc" style="fill:#64748b;">{trainingData[], trained, trainedAt}</text>
+  <text x="118" y="492" class="desc" style="fill:#64748b;">⚠ в .gitignore</text>
+
+  <!-- utils/ -->
+  <text x="98" y="520" class="dir">📁 utils/</text>
+  <text x="118" y="542" class="file">📄 logger.js</text>
+  <text x="220" y="542" class="desc">— Winston logger</text>
+
+  <!-- logs/ -->
+  <text x="68" y="568" class="dir">📁 logs/</text>
+  <text x="88" y="588" class="file">📄 app.log</text>
+  <text x="88" y="608" class="file">📄 error.log</text>
+
+  <!-- FRONTEND section -->
+  <rect x="460" y="200" width="390" height="430" fill="#111827" rx="6" stroke="#7c3aed" stroke-width="1.5"/>
+  <rect x="460" y="200" width="390" height="28" fill="#7c3aed" rx="6"/>
+  <rect x="460" y="214" width="390" height="14" fill="#7c3aed"/>
+  <text x="655" y="220" text-anchor="middle" class="dir" style="fill:#ffffff;">📁 frontend/</text>
+
+  <text x="478" y="248" class="file">📄 package.json</text>
+  <text x="600" y="248" class="desc">React 18, Chart.js, Axios</text>
+
+  <!-- public/ -->
+  <text x="488" y="274" class="dir">📁 public/</text>
+  <text x="508" y="296" class="file">📄 index.html</text>
+
+  <!-- src/ -->
+  <text x="488" y="320" class="dir">📁 src/</text>
+  <text x="508" y="342" class="file">📄 index.js</text>
+  <text x="620" y="342" class="desc">— ReactDOM root</text>
+  <text x="508" y="362" class="file">📄 App.jsx</text>
+  <text x="620" y="362" class="desc">— навігація, history, config</text>
+  <text x="508" y="382" class="file">📄 index.css</text>
+  <text x="620" y="382" class="desc">— dark theme (~20KB)</text>
+
+  <!-- utils/ -->
+  <text x="518" y="408" class="dir">📁 utils/</text>
+  <text x="538" y="430" class="file">📄 api.js</text>
+  <text x="620" y="430" class="desc">— Axios client, API calls</text>
+
+  <!-- pages/ -->
+  <text x="518" y="456" class="dir">📁 pages/</text>
+  <rect x="528" y="464" width="300" height="148" fill="#0f172a" rx="4" stroke="#8b5cf6" stroke-width="1"/>
+  <text x="538" y="482" class="file">📄 ClassifyPage.jsx</text>
+  <text x="538" y="502" class="file">📄 ReportsPage.jsx</text>
+  <text x="538" y="522" class="file">📄 TrainingPage.jsx</text>
+  <text x="538" y="542" class="file">📄 HistoryPage.jsx</text>
+  <text x="538" y="562" class="file">📄 LogsPage.jsx</text>
+  <text x="710" y="482" class="desc">— введення / результат</text>
+  <text x="710" y="502" class="desc">— графіки / метрики</text>
+  <text x="710" y="522" class="desc">— навчальна вибірка</text>
+  <text x="710" y="542" class="desc">— сесійна історія</text>
+  <text x="710" y="562" class="desc">— перегляд логів</text>
+  <text x="538" y="604" class="desc" style="fill:#64748b;">5 сторінок React SPA</text>
+
+  <!-- Legend -->
+  <rect x="40" y="648" width="820" height="16" fill="transparent"/>
+  <text x="450" y="660" text-anchor="middle" class="desc" style="fill:#64748b;">● Синій — backend (Node.js/Express) · Фіолетовий — frontend (React 18)</text>
+</svg>

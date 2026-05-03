@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Блок-схема алгоритму навчання та оцінювання моделі
+  Відповідає ДСТУ ISO 5807:2016
+-->
+<svg width="680" height="980" viewBox="0 0 680 980" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#475569"/>
+    </marker>
+    <style>
+      .lbl  { font-size: 12px; fill: #e2e8f0; text-anchor: middle; dominant-baseline: middle; }
+      .slbl { font-size: 10px; fill: #94a3b8; text-anchor: middle; dominant-baseline: middle; }
+      .edge { font-size: 10px; fill: #64748b; }
+      .title { font-size: 16px; font-weight: bold; fill: #f1f5f9; text-anchor: middle; }
+      .std  { font-size: 9px; fill: #64748b; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect width="680" height="980" fill="#0f172a" rx="10"/>
+  <text x="340" y="28" class="title">Алгоритм навчання та оцінювання моделі</text>
+  <text x="340" y="46" class="std">ДСТУ ISO 5807:2016 · train() + _computeStats()</text>
+
+  <!-- START -->
+  <ellipse cx="340" cy="80" rx="70" ry="22" fill="#1d4ed8" stroke="#3b82f6" stroke-width="2"/>
+  <text x="340" y="80" class="lbl">ПОЧАТОК</text>
+  <line x1="340" y1="102" x2="340" y2="122" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- INPUT: trainingData -->
+  <polygon points="200,122 480,122 460,158 180,158" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="332" y="136" class="lbl">Вхід: trainingData[ ]</text>
+  <text x="332" y="152" class="slbl">масив {text, category}</text>
+  <line x1="340" y1="158" x2="340" y2="178" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- PROCESS: reset TF-IDF -->
+  <rect x="195" y="178" width="290" height="40" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5" rx="2"/>
+  <text x="340" y="192" class="lbl">this.tfidf = new TfIdf()</text>
+  <text x="340" y="208" class="slbl">скидання попереднього індексу</text>
+  <line x1="340" y1="218" x2="340" y2="238" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- PROCESS: loop — add documents -->
+  <rect x="170" y="238" width="340" height="52" fill="#164e63" stroke="#06b6d4" stroke-width="1.5" rx="2"/>
+  <text x="340" y="254" class="lbl">Цикл для кожного item у trainingData</text>
+  <text x="340" y="270" class="slbl">processed = _preprocess(item.text)</text>
+  <text x="340" y="283" class="slbl">tfidf.addDocument(processed)</text>
+  <line x1="340" y1="290" x2="340" y2="310" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- PROCESS: trained = true -->
+  <rect x="220" y="310" width="240" height="36" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5" rx="2"/>
+  <text x="340" y="328" class="lbl">this.trained = true</text>
+  <line x1="340" y1="346" x2="340" y2="366" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- PROCESS: saveModel -->
+  <rect x="195" y="366" width="290" height="40" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5" rx="2"/>
+  <text x="340" y="380" class="lbl">_saveModel()</text>
+  <text x="340" y="396" class="slbl">запис у model_data.json</text>
+  <line x1="340" y1="406" x2="340" y2="426" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- === _computeStats sub-flow === -->
+  <rect x="40" y="426" width="600" height="340" fill="#0d1a2d" rx="6" stroke="#334155" stroke-width="1" stroke-dasharray="6,3"/>
+  <text x="340" y="444" class="lbl" style="font-size:11px; fill:#64748b;">_computeStats() — обчислення метрик якості</text>
+
+  <!-- PROCESS: init matrix -->
+  <rect x="195" y="452" width="290" height="40" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.5" rx="2"/>
+  <text x="340" y="466" class="lbl">matrix = {tp:0, fp:0, fn:0} × 3</text>
+  <text x="340" y="482" class="slbl">ініціалізація матриці помилок</text>
+  <line x1="340" y1="492" x2="340" y2="512" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- PROCESS: loop classify each sample -->
+  <rect x="170" y="512" width="340" height="52" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5" rx="2"/>
+  <text x="340" y="528" class="lbl">Цикл для кожного item у trainingData</text>
+  <text x="340" y="544" class="slbl">predicted = classify(item.text).category</text>
+  <text x="340" y="558" class="slbl">оновлення tp / fp / fn у matrix</text>
+  <line x1="340" y1="564" x2="340" y2="584" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- DECISION: predicted == actual? -->
+  <polygon points="340,584 480,616 340,648 200,616" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="340" y="610" class="lbl">predicted</text>
+  <text x="340" y="626" class="lbl">== actual?</text>
+
+  <!-- YES -->
+  <line x1="340" y1="648" x2="340" y2="660" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="350" y="657" class="edge">ТАК</text>
+  <rect x="255" y="660" width="170" height="28" fill="#1e293b" stroke="#22c55e" stroke-width="1.2" rx="2"/>
+  <text x="340" y="674" class="lbl" style="fill:#86efac;">matrix[cat].tp++</text>
+
+  <!-- NO -->
+  <line x1="480" y1="616" x2="570" y2="616" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="525" y="609" class="edge">НІ</text>
+  <rect x="490" y="604" width="140" height="40" fill="#1e293b" stroke="#ef4444" stroke-width="1.2" rx="2"/>
+  <text x="560" y="620" class="lbl" style="fill:#fca5a5;">fn++</text>
+  <text x="560" y="636" class="lbl" style="fill:#fca5a5;">fp++</text>
+
+  <!-- merge -->
+  <line x1="340" y1="688" x2="340" y2="706" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="560" y1="644" x2="560" y2="716" stroke="#475569" stroke-width="1.5"/>
+  <line x1="560" y1="716" x2="340" y2="716" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- PROCESS: compute metrics -->
+  <rect x="170" y="718" width="340" height="40" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.5" rx="2"/>
+  <text x="340" y="732" class="lbl">Для кожної категорії:</text>
+  <text x="340" y="748" class="slbl">precision = tp/(tp+fp)  recall = tp/(tp+fn)  F1 = 2PR/(P+R)</text>
+  <line x1="340" y1="758" x2="340" y2="776" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- close computeStats box - goes past rect boundary, just use line -->
+  <line x1="340" y1="766" x2="340" y2="786" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- OUTPUT: stats -->
+  <polygon points="180,786 500,786 480,822 160,822" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="332" y="800" class="lbl" style="fill:#86efac;">{ accuracy, perClass, totalSamples }</text>
+  <text x="332" y="816" class="slbl">результат навчання</text>
+  <line x1="340" y1="822" x2="340" y2="842" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- END -->
+  <ellipse cx="340" cy="864" rx="70" ry="22" fill="#166534" stroke="#22c55e" stroke-width="2"/>
+  <text x="340" y="864" class="lbl" style="fill:#86efac;">КІНЕЦЬ</text>
+
+  <!-- Note -->
+  <rect x="40" y="900" width="600" height="60" fill="#1e293b" rx="6" stroke="#334155" stroke-width="1"/>
+  <text x="340" y="918" class="std" style="fill:#64748b; font-size:10px;">Примітки:</text>
+  <text x="340" y="934" class="std" style="fill:#475569;">• TF-IDF індекс зберігається в пам'яті (RAM) — при рестарті сервера відновлюється з model_data.json</text>
+  <text x="340" y="950" class="std" style="fill:#475569;">• Оцінювання проводиться на навчальній вибірці (train-set evaluation, не test set)</text>
+  <text x="340" y="966" class="std" style="fill:#334155;">Support Request Classifier v1.0.0 · classifier.js :: train() + _computeStats()</text>
+</svg>

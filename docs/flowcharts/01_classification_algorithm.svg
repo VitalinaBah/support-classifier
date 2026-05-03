@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Блок-схема алгоритму класифікації звернень
+  Відповідає ДСТУ ISO 5807:2016
+  Символи: термінатор (овал), процес (прямокутник), рішення (ромб),
+           введення/виведення (паралелограм), з'єднувач (коло)
+-->
+<svg width="620" height="1080" viewBox="0 0 620 1080" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#475569"/>
+    </marker>
+    <style>
+      .lbl  { font-size: 12px; fill: #e2e8f0; text-anchor: middle; dominant-baseline: middle; }
+      .slbl { font-size: 10px; fill: #94a3b8; text-anchor: middle; dominant-baseline: middle; }
+      .edge { font-size: 10px; fill: #64748b; }
+      .title { font-size: 16px; font-weight: bold; fill: #f1f5f9; text-anchor: middle; }
+      .std  { font-size: 9px; fill: #64748b; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="620" height="1080" fill="#0f172a" rx="10"/>
+
+  <!-- Title -->
+  <text x="310" y="28" class="title">Алгоритм класифікації звернення</text>
+  <text x="310" y="46" class="std">ДСТУ ISO 5807:2016 · classify(text)</text>
+
+  <!-- ── 1. START (термінатор) ── -->
+  <ellipse cx="310" cy="82" rx="70" ry="22" fill="#1d4ed8" stroke="#3b82f6" stroke-width="2"/>
+  <text x="310" y="82" class="lbl">ПОЧАТОК</text>
+
+  <!-- arrow -->
+  <line x1="310" y1="104" x2="310" y2="124" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── 2. INPUT (паралелограм) ── -->
+  <polygon points="200,124 420,124 400,160 180,160" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="302" y="142" class="lbl">Введення: text (рядок)</text>
+
+  <line x1="310" y1="160" x2="310" y2="180" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── 3. DECISION: trained? (ромб) ── -->
+  <polygon points="310,180 430,218 310,256 190,218" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="310" y="212" class="lbl">trained</text>
+  <text x="310" y="228" class="lbl">= true?</text>
+
+  <!-- YES: down -->
+  <line x1="310" y1="256" x2="310" y2="276" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="318" y="268" class="edge">ТАК</text>
+
+  <!-- NO: right → train() -->
+  <line x1="430" y1="218" x2="510" y2="218" stroke="#475569" stroke-width="1.5"/>
+  <line x1="510" y1="218" x2="510" y2="310" stroke="#475569" stroke-width="1.5"/>
+  <line x1="510" y1="310" x2="400" y2="310" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="472" y="210" class="edge">НІ</text>
+  <!-- Process: train() -->
+  <rect x="310" y="290" width="90" height="40" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5" rx="2"/>
+  <text x="355" y="310" class="lbl">train()</text>
+
+  <!-- arrow from train back to flow -->
+  <line x1="355" y1="330" x2="355" y2="348" stroke="#475569" stroke-width="1.5"/>
+  <line x1="355" y1="348" x2="310" y2="348" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── 4. DECISION: text length < 3? ── -->
+  <polygon points="310,276 450,314 310,352 170,314" fill="#1e293b" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="310" y="308" class="lbl">len(text)</text>
+  <text x="310" y="325" class="lbl">&lt; 3?</text>
+
+  <!-- YES: right → error -->
+  <line x1="450" y1="314" x2="540" y2="314" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="496" y="307" class="edge">ТАК</text>
+  <!-- Error output (паралелограм) -->
+  <polygon points="540,295 620,295 608,333 528,333" fill="#1e293b" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="575" y="314" class="lbl" style="font-size:10px;">Помилка</text>
+  <!-- Error → END -->
+  <line x1="575" y1="333" x2="575" y2="660" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="575" y1="660" x2="400" y2="660" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- NO: down -->
+  <line x1="310" y1="352" x2="310" y2="372" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="318" y="364" class="edge">НІ</text>
+
+  <!-- ── 5. PROCESS: preprocess ── -->
+  <rect x="185" y="372" width="250" height="40" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5" rx="2"/>
+  <text x="310" y="386" class="lbl">processed = _preprocess(text)</text>
+  <text x="310" y="402" class="slbl">lowercase + WordTokenizer</text>
+
+  <line x1="310" y1="412" x2="310" y2="432" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── 6. PROCESS: init scores ── -->
+  <rect x="185" y="432" width="250" height="40" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5" rx="2"/>
+  <text x="310" y="446" class="lbl">scores = {tech:0, fin:0, inf:0}</text>
+  <text x="310" y="462" class="slbl">ініціалізація накопичувачів</text>
+
+  <line x1="310" y1="472" x2="310" y2="492" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── 7. PROCESS: keyword scoring ── -->
+  <rect x="160" y="492" width="300" height="50" fill="#164e63" stroke="#06b6d4" stroke-width="1.5" rx="2"/>
+  <text x="310" y="510" class="lbl">Цикл: ключові слова</text>
+  <text x="310" y="526" class="slbl">якщо keyword ∈ processed → scores[cat] += 1.5</text>
+  <text x="310" y="538" class="slbl" style="fill:#22d3ee;">[Етап 1: Keyword scoring]</text>
+
+  <line x1="310" y1="542" x2="310" y2="562" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── 8. PROCESS: TF-IDF scoring ── -->
+  <rect x="160" y="562" width="300" height="50" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5" rx="2"/>
+  <text x="310" y="580" class="lbl">Цикл: TF-IDF схожість</text>
+  <text x="310" y="596" class="slbl">для кожного зразка: scores[cat] += similarity</text>
+  <text x="310" y="608" class="slbl" style="fill:#a5b4fc;">[Етап 2: TF-IDF cosine scoring]</text>
+
+  <line x1="310" y1="612" x2="310" y2="632" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── 9. PROCESS: normalize ── -->
+  <rect x="185" y="632" width="250" height="40" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5" rx="2"/>
+  <text x="310" y="646" class="lbl">confidence[k] = scores[k] / total</text>
+  <text x="310" y="662" class="slbl">нормалізація → ймовірності [0..1]</text>
+
+  <line x1="310" y1="672" x2="310" y2="692" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── 10. PROCESS: find max ── -->
+  <rect x="185" y="692" width="250" height="40" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5" rx="2"/>
+  <text x="310" y="706" class="lbl">predicted = argmax(confidence)</text>
+  <text x="310" y="722" class="slbl">категорія з найвищою впевненістю</text>
+
+  <line x1="310" y1="732" x2="310" y2="752" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── 11. PROCESS: log ── -->
+  <rect x="200" y="752" width="220" height="36" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5" rx="2"/>
+  <text x="310" y="770" class="lbl">logger.info(result)</text>
+  <text x="310" y="782" class="slbl">запис у app.log</text>
+
+  <line x1="310" y1="788" x2="310" y2="808" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── 12. OUTPUT (паралелограм) ── -->
+  <polygon points="170,808 450,808 430,848 150,848" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="302" y="824" class="lbl" style="fill:#86efac;">{ category, confidence, text }</text>
+  <text x="302" y="840" class="slbl">результат класифікації</text>
+
+  <line x1="310" y1="848" x2="310" y2="868" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── 13. END (термінатор) ── -->
+  <ellipse cx="310" cy="890" rx="70" ry="22" fill="#166534" stroke="#22c55e" stroke-width="2"/>
+  <text x="310" y="890" class="lbl" style="fill:#86efac;">КІНЕЦЬ</text>
+
+  <!-- Legend box -->
+  <rect x="20" y="928" width="580" height="136" fill="#1e293b" rx="6" stroke="#334155" stroke-width="1"/>
+  <text x="310" y="946" class="lbl" style="font-size:11px; font-weight:bold;">ЛЕГЕНДА СИМВОЛІВ (ДСТУ ISO 5807:2016)</text>
+
+  <!-- Terminator -->
+  <ellipse cx="60" cy="972" rx="32" ry="14" fill="#1d4ed8" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="60" y="972" class="lbl" style="font-size:9px;">Старт/Кінець</text>
+  <text x="60" y="994" class="slbl">Термінатор</text>
+
+  <!-- Process -->
+  <rect x="115" y="958" width="80" height="28" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5" rx="2"/>
+  <text x="155" y="972" class="lbl" style="font-size:9px;">Дія</text>
+  <text x="155" y="994" class="slbl">Процес</text>
+
+  <!-- Decision -->
+  <polygon points="255,958 305,972 255,986 205,972" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="255" y="972" class="lbl" style="font-size:9px;">Умова</text>
+  <text x="255" y="994" class="slbl">Рішення</text>
+
+  <!-- Input/Output -->
+  <polygon points="325,958 415,958 405,986 315,986" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="365" y="972" class="lbl" style="font-size:9px;">Дані</text>
+  <text x="365" y="994" class="slbl">Введення/Виведення</text>
+
+  <!-- Special process -->
+  <rect x="430" y="958" width="80" height="28" fill="#164e63" stroke="#06b6d4" stroke-width="1.5" rx="2"/>
+  <text x="470" y="972" class="lbl" style="font-size:9px;">Алгоритм</text>
+  <text x="470" y="994" class="slbl">Спец. процес</text>
+
+  <!-- Standard note -->
+  <text x="310" y="1024" class="std" style="fill:#475569;">Блок-схема відповідає ДСТУ ISO 5807:2016 (ідентичний ISO 5807:1985)</text>
+  <text x="310" y="1040" class="std" style="fill:#475569;">Символи: термінатор, процес, рішення, введення/виведення, спеціальний процес</text>
+  <text x="310" y="1060" class="std" style="fill:#334155;">Support Request Classifier v1.0.0 · classifier.js :: classify()</text>
+</svg>

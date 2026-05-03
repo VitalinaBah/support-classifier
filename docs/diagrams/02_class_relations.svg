@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1000" height="720" viewBox="0 0 1000 720" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#22c55e"/>
+    </marker>
+    <style>
+      .title  { font-size: 18px; font-weight: bold; fill: #e2e8f0; }
+      .sub    { font-size: 11px; fill: #94a3b8; }
+      .cls    { font-size: 13px; font-weight: bold; fill: #f8fafc; }
+      .method { font-size: 11px; fill: #cbd5e1; font-family: 'Courier New', monospace; }
+      .prop   { font-size: 11px; fill: #94a3b8; font-family: 'Courier New', monospace; }
+      .lbl    { font-size: 10px; fill: #64748b; }
+      .edge   { font-size: 10px; fill: #94a3b8; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="720" fill="#0f172a" rx="12"/>
+  <!-- Header -->
+  <rect x="20" y="14" width="960" height="50" fill="#1e293b" rx="8"/>
+  <text x="500" y="36" text-anchor="middle" class="title">Схема зв'язків між модулями</text>
+  <text x="500" y="55" text-anchor="middle" class="sub">Support Request Classifier · Backend + Frontend</text>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- BACKEND CLASSES -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+
+  <!-- SupportClassifier -->
+  <rect x="30" y="82" width="290" height="310" fill="#1e293b" rx="8" stroke="#3b82f6" stroke-width="2"/>
+  <rect x="30" y="82" width="290" height="32" fill="#1d4ed8" rx="8"/>
+  <rect x="30" y="100" width="290" height="14" fill="#1d4ed8"/>
+  <text x="175" y="103" text-anchor="middle" class="cls">SupportClassifier</text>
+  <text x="175" y="118" text-anchor="middle" class="sub" style="fill:#93c5fd;">classifier/classifier.js</text>
+  <line x1="30" y1="124" x2="320" y2="124" stroke="#334155" stroke-width="1"/>
+  <!-- Properties -->
+  <text x="44" y="142" class="prop">+ tfidf: TfIdf</text>
+  <text x="44" y="158" class="prop">+ trainingData: Array</text>
+  <text x="44" y="174" class="prop">+ categories: string[]</text>
+  <text x="44" y="190" class="prop">+ trained: boolean</text>
+  <text x="44" y="206" class="prop">+ modelPath: string</text>
+  <line x1="30" y1="214" x2="320" y2="214" stroke="#334155" stroke-width="1" stroke-dasharray="4"/>
+  <!-- Methods -->
+  <text x="44" y="230" class="method">+ train(): Stats</text>
+  <text x="44" y="248" class="method">+ classify(text): Result</text>
+  <text x="44" y="266" class="method">+ evaluate(): Stats</text>
+  <text x="44" y="284" class="method">+ loadModel(): boolean</text>
+  <text x="44" y="302" class="method">+ addTrainingSample(t,c)</text>
+  <text x="44" y="320" class="method">+ getTrainingSamples(): Array</text>
+  <text x="44" y="338" class="method">- _preprocess(text): string</text>
+  <text x="44" y="356" class="method">- _computeStats(): Stats</text>
+  <text x="44" y="374" class="method">- _saveModel(): void</text>
+
+  <!-- WinstonLogger -->
+  <rect x="30" y="418" width="290" height="130" fill="#1e293b" rx="8" stroke="#f59e0b" stroke-width="1.5"/>
+  <rect x="30" y="418" width="290" height="28" fill="#92400e" rx="8"/>
+  <rect x="30" y="432" width="290" height="14" fill="#92400e"/>
+  <text x="175" y="438" text-anchor="middle" class="cls">WinstonLogger</text>
+  <text x="175" y="452" text-anchor="middle" class="sub" style="fill:#fcd34d;">utils/logger.js</text>
+  <line x1="30" y1="458" x2="320" y2="458" stroke="#334155" stroke-width="1"/>
+  <text x="44" y="476" class="prop">transports: [File×2, Console]</text>
+  <line x1="30" y1="486" x2="320" y2="486" stroke="#334155" stroke-width="1" stroke-dasharray="4"/>
+  <text x="44" y="502" class="method">+ info(msg)</text>
+  <text x="44" y="518" class="method">+ warn(msg)</text>
+  <text x="44" y="534" class="method">+ error(msg)</text>
+
+  <!-- model_data.json -->
+  <rect x="30" y="580" width="290" height="110" fill="#1e293b" rx="8" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="175" y="602" text-anchor="middle" class="cls" style="fill:#94a3b8;">model_data.json</text>
+  <text x="175" y="618" text-anchor="middle" class="sub">Файл персистентних даних</text>
+  <line x1="30" y1="624" x2="320" y2="624" stroke="#334155" stroke-width="1"/>
+  <text x="44" y="640" class="prop">trainingData: TrainSample[]</text>
+  <text x="44" y="656" class="prop">trained: boolean</text>
+  <text x="44" y="672" class="prop">trainedAt: ISO string</text>
+
+  <!-- ─── API Router ─── -->
+  <rect x="360" y="82" width="260" height="230" fill="#1e293b" rx="8" stroke="#8b5cf6" stroke-width="2"/>
+  <rect x="360" y="82" width="260" height="28" fill="#6d28d9" rx="8"/>
+  <rect x="360" y="96" width="260" height="14" fill="#6d28d9"/>
+  <text x="490" y="102" text-anchor="middle" class="cls">Express Router</text>
+  <text x="490" y="117" text-anchor="middle" class="sub" style="fill:#c4b5fd;">routes/api.js</text>
+  <line x1="360" y1="122" x2="620" y2="122" stroke="#334155" stroke-width="1"/>
+  <text x="374" y="140" class="method">POST /classify</text>
+  <text x="374" y="158" class="method">POST /train</text>
+  <text x="374" y="176" class="method">GET  /evaluate</text>
+  <text x="374" y="194" class="method">GET  /samples</text>
+  <text x="374" y="212" class="method">POST /samples</text>
+  <text x="374" y="230" class="method">GET  /config</text>
+  <text x="374" y="248" class="method">GET  /logs</text>
+  <text x="374" y="273" class="prop" style="fill:#64748b;">→ всі делегують до classifier</text>
+  <text x="374" y="291" class="prop" style="fill:#64748b;">→ повертають JSON { success }</text>
+
+  <!-- Express App -->
+  <rect x="360" y="342" width="260" height="110" fill="#1e293b" rx="8" stroke="#06b6d4" stroke-width="1.5"/>
+  <rect x="360" y="342" width="260" height="28" fill="#0e7490" rx="8"/>
+  <rect x="360" y="356" width="260" height="14" fill="#0e7490"/>
+  <text x="490" y="362" text-anchor="middle" class="cls">Express App</text>
+  <text x="490" y="377" text-anchor="middle" class="sub" style="fill:#67e8f9;">src/index.js</text>
+  <line x1="360" y1="382" x2="620" y2="382" stroke="#334155" stroke-width="1"/>
+  <text x="374" y="400" class="prop">cors(), json() middleware</text>
+  <text x="374" y="418" class="prop">request logging middleware</text>
+  <text x="374" y="436" class="prop">GET /health endpoint</text>
+
+  <!-- ─── FRONTEND MODULES ─── -->
+
+  <!-- Axios API client -->
+  <rect x="670" y="82" width="300" height="130" fill="#1e293b" rx="8" stroke="#10b981" stroke-width="1.5"/>
+  <rect x="670" y="82" width="300" height="28" fill="#065f46" rx="8"/>
+  <rect x="670" y="96" width="300" height="14" fill="#065f46"/>
+  <text x="820" y="102" text-anchor="middle" class="cls">API Client</text>
+  <text x="820" y="117" text-anchor="middle" class="sub" style="fill:#6ee7b7;">utils/api.js (Axios)</text>
+  <line x1="670" y1="122" x2="970" y2="122" stroke="#334155" stroke-width="1"/>
+  <text x="684" y="140" class="method">classifyText(text)</text>
+  <text x="684" y="156" class="method">trainModel()</text>
+  <text x="684" y="172" class="method">evaluateModel()</text>
+  <text x="684" y="188" class="method">getSamples() / addSample(t,c)</text>
+  <text x="684" y="204" class="method">getConfig() / getLogs()</text>
+
+  <!-- React App component -->
+  <rect x="670" y="240" width="300" height="130" fill="#1e293b" rx="8" stroke="#f97316" stroke-width="1.5"/>
+  <rect x="670" y="240" width="300" height="28" fill="#9a3412" rx="8"/>
+  <rect x="670" y="254" width="300" height="14" fill="#9a3412"/>
+  <text x="820" y="260" text-anchor="middle" class="cls">App Component</text>
+  <text x="820" y="275" text-anchor="middle" class="sub" style="fill:#fdba74;">App.jsx</text>
+  <line x1="670" y1="280" x2="970" y2="280" stroke="#334155" stroke-width="1"/>
+  <text x="684" y="298" class="prop">state: page, history[], appConfig</text>
+  <line x1="670" y1="306" x2="970" y2="306" stroke="#334155" stroke-width="1" stroke-dasharray="4"/>
+  <text x="684" y="322" class="method">handleAddToHistory(result)</text>
+  <text x="684" y="340" class="method">renders: Sidebar + PageComponent</text>
+  <text x="684" y="358" class="method">effect: getConfig() on mount</text>
+
+  <!-- Pages group -->
+  <rect x="670" y="400" width="300" height="180" fill="#1e293b" rx="8" stroke="#ec4899" stroke-width="1.5"/>
+  <rect x="670" y="400" width="300" height="28" fill="#831843" rx="8"/>
+  <rect x="670" y="414" width="300" height="14" fill="#831843"/>
+  <text x="820" y="420" text-anchor="middle" class="cls">Page Components</text>
+  <text x="820" y="435" text-anchor="middle" class="sub" style="fill:#f9a8d4;">pages/*.jsx</text>
+  <line x1="670" y1="440" x2="970" y2="440" stroke="#334155" stroke-width="1"/>
+  <text x="684" y="458" class="method">ClassifyPage  — введення + результат</text>
+  <text x="684" y="476" class="method">ReportsPage   — графіки Chart.js</text>
+  <text x="684" y="494" class="method">TrainingPage  — перегляд / додавання</text>
+  <text x="684" y="512" class="method">HistoryPage   — сесійна таблиця</text>
+  <text x="684" y="530" class="method">LogsPage      — перегляд app.log</text>
+  <text x="684" y="556" class="prop" style="fill:#64748b;">Кожна сторінка викликає api.js</text>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- EDGES -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+
+  <!-- Classifier → Logger (uses) -->
+  <line x1="175" y1="392" x2="175" y2="418" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="180" y="408" class="edge">використовує</text>
+
+  <!-- Classifier → model_data.json (reads/writes) -->
+  <line x1="175" y1="548" x2="175" y2="580" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="180" y="568" class="edge">зчитує/записує</text>
+
+  <!-- Router → Classifier (delegates) -->
+  <line x1="360" y1="197" x2="320" y2="197" stroke="#8b5cf6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="325" y="190" class="edge">делегує</text>
+
+  <!-- Express App → Router (mounts) -->
+  <line x1="490" y1="312" x2="490" y2="342" stroke="#06b6d4" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="495" y="332" class="edge">монтує /api</text>
+
+  <!-- Express App → Logger -->
+  <line x1="360" y1="397" x2="320" y2="420" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+
+  <!-- API client → Express App (HTTP) -->
+  <line x1="670" y1="160" x2="620" y2="240" stroke="#10b981" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="632" y="198" class="edge" style="fill:#10b981;">HTTP REST</text>
+
+  <!-- App → API client (calls) -->
+  <line x1="820" y1="240" x2="820" y2="212" stroke="#f97316" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="825" y="228" class="edge">викликає</text>
+
+  <!-- App → Pages (renders) -->
+  <line x1="820" y1="370" x2="820" y2="400" stroke="#ec4899" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="825" y="389" class="edge">рендерить</text>
+
+  <!-- Pages → API client -->
+  <line x1="670" y1="500" x2="670" y2="175" stroke="#ec4899" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+
+  <!-- Legend -->
+  <rect x="30" y="648" width="940" height="58" fill="#1e293b" rx="6"/>
+  <text x="500" y="665" text-anchor="middle" class="sub" style="fill:#64748b; font-size:11px;">ЛЕГЕНДА</text>
+  <line x1="50" y1="680" x2="100" y2="680" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="108" y="684" class="lbl">виклик / делегування</text>
+  <line x1="240" y1="680" x2="290" y2="680" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="298" y="684" class="lbl">непрямий зв'язок</text>
+  <rect x="440" y="672" width="14" height="14" fill="#1d4ed8" rx="2"/>
+  <text x="460" y="684" class="lbl">Backend клас</text>
+  <rect x="570" y="672" width="14" height="14" fill="#831843" rx="2"/>
+  <text x="590" y="684" class="lbl">Frontend компонент</text>
+  <rect x="700" y="672" width="14" height="14" fill="#334155" rx="2" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,2"/>
+  <text x="720" y="684" class="lbl">JSON-файл (диск)</text>
+</svg>
