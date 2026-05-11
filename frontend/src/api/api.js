@@ -102,4 +102,28 @@ export const clearLogs = async () => {
   return res.data;
 };
 
+// ─── Експорт даних (v2.0) ─────────────────────────────────────────────────────
+// Завантажує файл напряму через браузер
+export const downloadExport = (type, format = 'json') => {
+  const url = `/api/export/${type}?format=${format}`;
+  // Відкриваємо в новій вкладці — браузер запропонує "Зберегти як"
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = '';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+};
+
+export const listExports = async () => {
+  const res = await api.get('/export/list');
+  return res.data;
+};
+
+// ─── Пакетна класифікація з файлу (v2.0) ──────────────────────────────────────
+export const classifyBatchFile = async (content, format, filename = null) => {
+  const res = await api.post('/classify/batch-file', { content, format, filename });
+  return res.data;
+};
+
 export default api;

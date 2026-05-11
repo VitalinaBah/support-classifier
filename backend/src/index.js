@@ -8,6 +8,7 @@ const trainRoutes = require('./routes/trainRoutes');
 const classifyRoutes = require('./routes/classifyRoutes');
 const reportRoutes = require('./routes/reportRoutes');
 const dataRoutes = require('./routes/dataRoutes');
+const exportRoutes = require('./routes/exportRoutes'); // v2.0: модуль експорту
 
 const app = express();
 
@@ -17,7 +18,7 @@ app.use(cors({
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   allowedHeaders: ['Content-Type'],
 }));
-app.use(express.json({ limit: '2mb' }));
+app.use(express.json({ limit: '5mb' })); // v2.0: збільшено для завантаження файлів batch-file
 app.use(express.urlencoded({ extended: true }));
 
 // ─── Логування запитів ────────────────────────────────────────────────────────
@@ -31,6 +32,7 @@ app.use('/api/train', trainRoutes);
 app.use('/api/classify', classifyRoutes);
 app.use('/api/report', reportRoutes);
 app.use('/api/data', dataRoutes);
+app.use('/api/export', exportRoutes); // v2.0: експорт у JSON/CSV
 
 // ─── Загальна інформація ──────────────────────────────────────────────────────
 app.get('/api', (req, res) => {
@@ -41,6 +43,7 @@ app.get('/api', (req, res) => {
     endpoints: {
       'POST /api/classify': 'Класифікувати текст',
       'POST /api/classify/batch': 'Пакетна класифікація',
+      'POST /api/classify/batch-file': 'v2.0: Пакетна класифікація з файлу',
       'GET /api/classify/history': 'Історія класифікацій',
       'GET /api/classify/stats': 'Статистика',
       'POST /api/train': 'Навчити модель',
@@ -52,6 +55,10 @@ app.get('/api', (req, res) => {
       'POST /api/data/add': 'Додати приклад',
       'GET /api/data/config': 'Конфігурація',
       'PUT /api/data/config': 'Оновити конфігурацію',
+      'GET /api/export/history': 'v2.0: Експорт історії (json/csv)',
+      'GET /api/export/training': 'v2.0: Експорт навчальних даних (json/csv)',
+      'GET /api/export/report': 'v2.0: Експорт звіту (json/csv)',
+      'GET /api/export/list': 'v2.0: Список збережених експортів',
     },
   });
 });

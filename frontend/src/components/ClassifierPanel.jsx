@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { classifyText } from '../api/api';
+import { classifyText, classifyBatchFile } from '../api/api';
 
 const CATEGORY_CONFIG = {
   technical: { label: 'Технічне', color: '#3B82F6', bg: '#EFF6FF', border: '#BFDBFE' },
@@ -63,6 +63,54 @@ export default function ClassifierPanel({ modelTrained }) {
     setText('');
     setResult(null);
     setError(null);
+  };
+
+  // ─── v2.0: Пакетна класифікація з файлу ─────────────────────────────────────
+  const [batchResults, setBatchResults] = useState(null);
+  const [batchLoading, setBatchLoading] = useState(false);
+
+  const handleFileUpload = async (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = ''; // дозволяє повторно вибрати той самий файл
+    if (!file) return;
+
+    // Визначаємо формат за розширенням
+    const name = file.name.toLowerCase();
+    let format;
+    if (name.endsWith('.json')) format = 'json';
+    else if (name.endsWith('.csv')) format = 'csv';
+    else if (name.endsWith('.txt')) format = 'txt';
+    else {
+      setError('Підтримуються лише файли: .json, .csv, .txt');
+      return;
+    }
+
+    if (file.size > 1024 * 1024) {
+      setError('Файл занадто великий — максимум 1 МБ.');
+      return;
+    }
+
+    setError(null);
+    setBatchLoading(true);
+    setBatchResults(null);
+    try {
+      const content = await file.text();
+      const res = await classifyBatchFile(content, format, file.name);
+      setBatchResults(res.data);
+      setHistory(prev => [
+        ...res.data.results.filter(r => r.success).map(r => ({
+          text: r.text,
+          result: r,
+          time: new Date(),
+          fromFile: file.name,
+        })),
+        ...prev,
+      ].slice(0, 50));
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBatchLoading(false);
+    }
   };
 
   return (
@@ -141,6 +189,35 @@ export default function ClassifierPanel({ modelTrained }) {
               <button className="btn btn-secondary" onClick={handleClear} disabled={loading || !text}>
                 Очистити
               </button>
+            </div>
+
+            {/* v2.0: Пакетна класифікація з файлу */}
+            <div style={{
+              padding: 12,
+              border: '1px dashed var(--border)',
+              borderRadius: 8,
+              backgroundColor: 'var(--bg-secondary, #f9fafb)',
+            }}>
+              <div className="form-label" style={{ marginBottom: 8 }}>
+                📁 Пакетна класифікація з файлу <span style={{ fontSize: 11, opacity: 0.7 }}>(v2.0)</span>
+              </div>
+              <input
+                type="file"
+                accept=".json,.csv,.txt"
+                onChange={handleFileUpload}
+                disabled={batchLoading || !modelTrained}
+                style={{ fontSize: 13 }}
+              />
+              <div className="form-hint" style={{ marginTop: 6 }}>
+                Підтримує: .json (масив рядків), .csv (перший стовпець), .txt (один текст на рядок). Макс. 50 текстів, 1 МБ.
+              </div>
+              {batchLoading && <div style={{ marginTop: 8 }}><span className="spinner dark" /> Обробка...</div>}
+              {batchResults && (
+                <div style={{ marginTop: 10, fontSize: 13 }}>
+                  ✅ Оброблено: <b>{batchResults.successful}</b> з {batchResults.total}
+                  {batchResults.failed > 0 && <span style={{ color: 'var(--danger)' }}> · Помилок: {batchResults.failed}</span>}
+                </div>
+              )}
             </div>
 
             {/* Examples */}

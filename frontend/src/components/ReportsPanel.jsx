@@ -4,7 +4,7 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid,
   LineChart, Line,
 } from 'recharts';
-import { getReport, getLogs, clearHistory } from '../api/api';
+import { getReport, getLogs, clearHistory, downloadExport } from '../api/api';
 
 const COLORS = {
   technical: '#3B82F6',
@@ -127,8 +127,25 @@ export default function ReportsPanel() {
             </button>
           ))}
         </div>
-        <div style={{ display: 'flex', gap: 8 }}>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <button className="btn btn-secondary btn-sm" onClick={loadReport}>Оновити</button>
+          {/* v2.0: Кнопки експорту */}
+          <button className="btn btn-secondary btn-sm" title="Експортувати історію в JSON"
+            onClick={() => downloadExport('history', 'json')}>
+            ⬇ Історія JSON
+          </button>
+          <button className="btn btn-secondary btn-sm" title="Експортувати історію в CSV"
+            onClick={() => downloadExport('history', 'csv')}>
+            ⬇ Історія CSV
+          </button>
+          <button className="btn btn-secondary btn-sm" title="Експортувати звіт з метриками в JSON"
+            onClick={() => downloadExport('report', 'json')}>
+            ⬇ Звіт JSON
+          </button>
+          <button className="btn btn-secondary btn-sm" title="Експортувати звіт з метриками в CSV"
+            onClick={() => downloadExport('report', 'csv')}>
+            ⬇ Звіт CSV
+          </button>
           <button className="btn btn-ghost btn-sm" style={{ color: 'var(--danger)' }} onClick={handleClearHistory}>
             Очистити історію
           </button>

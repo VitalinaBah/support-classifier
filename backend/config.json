@@ -1,8 +1,8 @@
 {
   "app": {
     "name": "Support Classifier",
-    "version": "1.0.0",
-    "description": "Класифікатор звернень служби підтримки (TF-IDF + Naive Bayes)"
+    "version": "2.0.0",
+    "description": "Класифікатор звернень служби підтримки (TF-IDF + Naive Bayes) — v2.0 з модулями експорту та пакетної обробки"
   },
   "server": {
     "port": 3001,
@@ -12,6 +12,7 @@
     "logs": "./logs",
     "models": "./models",
     "data": "./data",
+    "exports": "./exports",
     "trainingData": "./data/trainingData.json",
     "modelFile": "./models/classifier_model.json",
     "historyFile": "./models/history.json"
@@ -35,6 +36,18 @@
     },
     "minConfidence": 0.25,
     "testSplitRatio": 0.2
+  },
+  "validation": {
+    "minTextLength": 5,
+    "maxTextLength": 2000,
+    "maxBatchSize": 50,
+    "maxFileUploadSize": 1048576,
+    "allowedFileFormats": ["json", "csv", "txt"]
+  },
+  "export": {
+    "formats": ["json", "csv"],
+    "includeTimestamp": true,
+    "csvDelimiter": ","
   },
   "logging": {
     "level": "info",

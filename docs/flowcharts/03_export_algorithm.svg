@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 1100" font-family="Arial, sans-serif" font-size="13">
+  <style>
+    .term { fill: #fff; stroke: #000; stroke-width: 1.5; }
+    .proc { fill: #fff; stroke: #000; stroke-width: 1.5; }
+    .dec { fill: #fff; stroke: #000; stroke-width: 1.5; }
+    .io { fill: #fff; stroke: #000; stroke-width: 1.5; }
+    .label { text-anchor: middle; fill: #000; }
+    .arrow { stroke: #000; stroke-width: 1.5; fill: none; marker-end: url(#arr); }
+    .small { font-size: 11px; }
+  </style>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#000"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="310" y="28" class="label" font-weight="bold" font-size="16">
+    Блок-схема алгоритму експорту даних (v2.0)
+  </text>
+  <text x="310" y="46" class="label small">Відповідно до ДСТУ ISO 5807:2016</text>
+
+  <!-- Start -->
+  <ellipse cx="310" cy="85" rx="80" ry="22" class="term"/>
+  <text x="310" y="90" class="label">Початок</text>
+  <line x1="310" y1="107" x2="310" y2="135" class="arrow"/>
+
+  <!-- Input: format -->
+  <path d="M 230 135 L 410 135 L 390 175 L 210 175 Z" class="io"/>
+  <text x="310" y="160" class="label">Отримати параметр format</text>
+  <line x1="310" y1="175" x2="310" y2="205" class="arrow"/>
+
+  <!-- Decision: format valid? -->
+  <path d="M 310 205 L 430 245 L 310 285 L 190 245 Z" class="dec"/>
+  <text x="310" y="245" class="label">format ∈ {json, csv}?</text>
+
+  <!-- No path -->
+  <line x1="430" y1="245" x2="510" y2="245" class="arrow"/>
+  <text x="450" y="240" class="small">Ні</text>
+  <rect x="450" y="260" width="140" height="50" rx="4" class="proc"/>
+  <text x="520" y="280" class="label small">HTTP 400</text>
+  <text x="520" y="295" class="label small">«Невірний формат»</text>
+  <line x1="520" y1="310" x2="520" y2="970" class="arrow"/>
+
+  <!-- Yes path -->
+  <line x1="310" y1="285" x2="310" y2="315" class="arrow"/>
+  <text x="325" y="305" class="small">Так</text>
+
+  <!-- Process: load data -->
+  <rect x="200" y="315" width="220" height="50" rx="4" class="proc"/>
+  <text x="310" y="335" class="label">Завантажити дані з модулі</text>
+  <text x="310" y="352" class="label small">(history / training / report)</text>
+  <line x1="310" y1="365" x2="310" y2="395" class="arrow"/>
+
+  <!-- Decision: data empty? -->
+  <path d="M 310 395 L 430 435 L 310 475 L 190 435 Z" class="dec"/>
+  <text x="310" y="438" class="label">Дані порожні?</text>
+
+  <!-- Yes -> 404 -->
+  <line x1="190" y1="435" x2="110" y2="435" class="arrow"/>
+  <text x="160" y="430" class="small">Так</text>
+  <rect x="40" y="450" width="140" height="50" rx="4" class="proc"/>
+  <text x="110" y="470" class="label small">HTTP 404</text>
+  <text x="110" y="485" class="label small">«Немає що експортувати»</text>
+  <line x1="110" y1="500" x2="110" y2="970" class="arrow"/>
+
+  <!-- No -->
+  <line x1="310" y1="475" x2="310" y2="505" class="arrow"/>
+  <text x="325" y="495" class="small">Ні</text>
+
+  <!-- Decision: format == json? -->
+  <path d="M 310 505 L 430 545 L 310 585 L 190 545 Z" class="dec"/>
+  <text x="310" y="550" class="label">format == "json"?</text>
+
+  <!-- Yes -> JSON serialize -->
+  <line x1="190" y1="545" x2="120" y2="545" class="arrow"/>
+  <text x="165" y="540" class="small">Так</text>
+  <rect x="20" y="565" width="180" height="65" rx="4" class="proc"/>
+  <text x="110" y="585" class="label small">JSON.stringify(data, null, 2)</text>
+  <text x="110" y="600" class="label small">Mime: application/json</text>
+  <text x="110" y="615" class="label small">Додати exportedAt, version</text>
+
+  <!-- No -> CSV serialize -->
+  <line x1="430" y1="545" x2="500" y2="545" class="arrow"/>
+  <text x="450" y="540" class="small">Ні</text>
+  <rect x="420" y="565" width="180" height="65" rx="4" class="proc"/>
+  <text x="510" y="585" class="label small">arrayToCSV(rows, cols)</text>
+  <text x="510" y="600" class="label small">Mime: text/csv</text>
+  <text x="510" y="615" class="label small">CSV-екранування лапок</text>
+
+  <!-- Merge to filename -->
+  <line x1="110" y1="630" x2="110" y2="660" class="arrow"/>
+  <line x1="510" y1="630" x2="510" y2="660" class="arrow"/>
+  <line x1="110" y1="660" x2="510" y2="660" class="arrow" style="marker-end:none"/>
+  <line x1="310" y1="660" x2="310" y2="685" class="arrow"/>
+
+  <!-- Process: build filename -->
+  <rect x="180" y="685" width="260" height="55" rx="4" class="proc"/>
+  <text x="310" y="708" class="label small">filename = `${prefix}_${timestamp}.${ext}`</text>
+  <text x="310" y="725" class="label small">приклад: history_2026-05-10T12-00.json</text>
+  <line x1="310" y1="740" x2="310" y2="770" class="arrow"/>
+
+  <!-- Process: save to disk -->
+  <rect x="180" y="770" width="260" height="55" rx="4" class="proc"/>
+  <text x="310" y="793" class="label small">fs.writeFileSync(EXPORT_DIR/file, content)</text>
+  <text x="310" y="810" class="label small">logger.info('Експортовано', metadata)</text>
+  <line x1="310" y1="825" x2="310" y2="855" class="arrow"/>
+
+  <!-- I/O: send response -->
+  <path d="M 200 855 L 420 855 L 400 905 L 220 905 Z" class="io"/>
+  <text x="310" y="878" class="label small">Set headers: Content-Type + Disposition</text>
+  <text x="310" y="895" class="label small">res.send(content) — HTTP 200</text>
+  <line x1="310" y1="905" x2="310" y2="970" class="arrow"/>
+
+  <!-- End -->
+  <ellipse cx="310" cy="990" rx="80" ry="22" class="term"/>
+  <text x="310" y="995" class="label">Кінець</text>
+
+  <!-- Legend -->
+  <rect x="20" y="1030" width="580" height="60" rx="4" fill="#fafafa" stroke="#000" stroke-width="1"/>
+  <text x="310" y="1050" class="label small" font-weight="bold">Легенда (ДСТУ ISO 5807:2016):</text>
+  <ellipse cx="60" cy="1075" rx="20" ry="8" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="105" y="1078" class="small">— термінатор</text>
+  <rect x="185" y="1067" width="40" height="16" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="260" y="1078" class="small">— процес</text>
+  <path d="M 325 1075 L 345 1065 L 365 1075 L 345 1085 Z" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="405" y="1078" class="small">— рішення</text>
+  <path d="M 465 1067 L 505 1067 L 495 1083 L 455 1083 Z" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="555" y="1078" class="small">— I/O</text>
+</svg>
